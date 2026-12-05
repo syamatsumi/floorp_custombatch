@@ -1,0 +1,144 @@
+
+/*************************************************************************************************************************************************************************************************************************************************************
+
+"userChrome.css" is a custom CSS file that can be used to specify CSS style rules for Floorp's interface (NOT internal site) using "chrome" privileges.
+For instance, if you want to hide the tab bar, you can use the following CSS rule:
+
+**************************************
+#TabsToolbar {                       *
+    display: none !important;        *
+}                                    *
+**************************************
+
+NOTE: You can use the userChrome.css file without change preferences (about:config)
+
+Quote: https://userChrome.org | https://github.com/topics/userchrome 
+
+************************************************************************************************************************************************************************************************************************************************************/
+
+@charset "UTF-8";
+@-moz-document url(chrome://browser/content/browser.xhtml) {
+/* Please write your custom CSS under this line*/
+}
+
+/* タブの閉じるボタンを非表示にする */
+.tabbrowser-tab .tab-close-button {display: none !important;}
+
+/* ---タブ/タブバーの高さ--- */
+:root {
+    --tab-min-height: 20px !important;
+    --tab-margin-block: 1px !important;
+    --tab-block-margin: 1px !important;
+}
+
+/* ウィンドウ幅が800px以下の場合3列 */
+@media (max-width: 800px) {
+	/* 1個目のタブの左に余白を設定し、2個目以降は余白を設定しない */
+	.tabbrowser-tab:first-of-type {margin-left: 33.33% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	/* アクティブタブと非アクティブタブの長さ */
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 66.66% !important; max-width: 66.66% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 33.33% !important;max-width: 33.33% !important;}
+	} /* 4列 */
+@media (min-width: 801px) and (max-width: 1100px) {
+	.tabbrowser-tab:first-of-type {margin-left: 25% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 50% !important; max-width: 50% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 25% !important;max-width: 25% !important;}
+	} /* 5列 */
+@media (min-width: 1101px) and (max-width: 1400px) {
+	.tabbrowser-tab:first-of-type {margin-left: 20% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 40% !important; max-width: 40% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 20% !important;max-width: 20% !important;}
+	} /* 6列 */
+@media (min-width: 1401px) and (max-width: 1600px) {
+	.tabbrowser-tab:first-of-type {margin-left: 16.5% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 33% !important; max-width: 33% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 16.5% !important;max-width: 16.5% !important;}
+	} /* 7列 */
+@media (min-width: 1601px) and (max-width: 1800px) {
+	.tabbrowser-tab:first-of-type {margin-left: 14.28% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 28.57% !important; max-width: 28.57% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 14.28% !important;max-width: 14.28% !important;}
+	} /* 8列 */
+@media (min-width: 1801px) and (max-width: 2000px) {
+	.tabbrowser-tab:first-of-type {margin-left: 12.5% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 25% !important; max-width: 25% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 12.5% !important;max-width: 12.5% !important;}
+	} /* 9列 */
+@media (min-width: 2001px) and (max-width: 2200px) {
+	.tabbrowser-tab:first-of-type {margin-left: 11.11% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 22.22% !important; max-width: 22.22% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 11.11% !important;max-width: 11.11% !important;}
+	} /* 10列 */
+@media (min-width: 2201px) and (max-width: 2400px) {
+	.tabbrowser-tab:first-of-type {margin-left: 10% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 20% !important; max-width: 20% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 10% !important;max-width: 10% !important;}
+	} /* 11列 */
+@media (min-width: 2401px) and (max-width: 2600px) {
+	.tabbrowser-tab:first-of-type {margin-left: 9.09% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 18.18% !important; max-width: 18.18% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 9.09% !important;max-width: 9.09% !important;}
+	} /* 12列 */
+@media (min-width: 2601px) and (max-width: 2800px) {
+	.tabbrowser-tab:first-of-type {margin-left: 8.33% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 16.66% !important; max-width: 16.66% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 8.33% !important;max-width: 8.33% !important;}
+	} /* 13列 */
+@media (min-width: 2801px) and (max-width: 3000px) {
+	.tabbrowser-tab:first-of-type {margin-left: 7.69% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 15.38% !important; max-width: 15.38% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 7.69% !important;max-width: 7.69% !important;}
+	} /* 14列 */
+@media (min-width: 3001px) and (max-width: 3200px) {
+	.tabbrowser-tab:first-of-type {margin-left: 7.14% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 14.28% !important; max-width: 14.28% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 7.14% !important;max-width: 7.14% !important;}
+	} /* 15列 */
+@media (min-width: 3201px) and (max-width: 3400px) {
+	.tabbrowser-tab:first-of-type {margin-left: 6.66% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 13.33% !important; max-width: 13.33% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 6.66% !important;max-width: 6.66% !important;}
+	} /* 16列 */
+@media (min-width: 3401px) and (max-width: 3600px) {
+	.tabbrowser-tab:first-of-type {margin-left: 6.25% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 12.5% !important; max-width: 12.5% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 6.25% !important;max-width: 6.25% !important;}
+	} /* 17列 */
+@media (min-width: 3601px) and (max-width: 3800px) {
+	.tabbrowser-tab:first-of-type {margin-left: 5.88% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 11.76% !important; max-width: 11.76% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 5.88% !important;max-width: 5.88% !important;}
+	} /* 18列 */
+@media (min-width: 3801px) and (max-width: 4000px) {
+	.tabbrowser-tab:first-of-type {margin-left: 5.55% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 11.11% !important; max-width: 11.11% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 5.55% !important;max-width: 5.55% !important;}
+	} /* 19列 */
+@media (min-width: 4001px) and (max-width: 4200px) {
+	.tabbrowser-tab:first-of-type {margin-left: 5.26% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 10.52% !important; max-width: 10.52% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 5.26% !important;max-width: 5.26% !important;}
+	} /* 20列 */
+@media (min-width: 4201px) {
+	.tabbrowser-tab:first-of-type {margin-left: 5% !important;}
+	.tabbrowser-tab:not(:first-of-type) {margin-left: 0% !important;}
+	.tabbrowser-tab[selected="true"]:not([pinned]) {min-width: 10% !important; max-width: 10% !important;}
+	.tabbrowser-tab:not([selected="true"]):not([pinned]) {min-width: 5% !important;max-width: 5% !important;}
+	}
